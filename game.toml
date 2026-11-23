@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Urban Chaos"
+id = "SLUS-01019"
+players = 1
+exe = "disc/SLUS_010.19"
+disc = "disc/Urban Chaos (USA).cue"
+discs = ["disc/Urban Chaos (USA).cue"]
+disc_serials = ["SLUS-01019"]
+load_address = "0x80010000"
+entry_pc = "0x800A7EE0"
+text_size = "0x000FE000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Urban Chaos (USA).bin"
+cue_name = "Urban Chaos (USA).cue"
+boot_exe = "SLUS_010.19"
+known_sizes = [616096992]
+known_md5 = [
+  "c9b4e03de8dd5c1fb799fc56e5cf031a",
+]
+known_sha1 = [
+  "f6608f6ec4128366161f1aa99c6a8b69d76150fe",
+]
+known_crc32 = [
+  "239c0746",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Urban Chaos Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "2fcbd8ce91af4cdd86912cd15a7425e19bc92a8f165abd6a6863284fc39b387b"

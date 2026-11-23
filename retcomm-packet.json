@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "urban-chaos-psx",
+  "name": "Urban Chaos",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "urban-chaos-recomp",
+  "rom_identity": {
+    "crc32": [
+      "239c0746"
+    ],
+    "md5": [
+      "c9b4e03de8dd5c1fb799fc56e5cf031a"
+    ],
+    "sha1": [
+      "f6608f6ec4128366161f1aa99c6a8b69d76150fe"
+    ],
+    "disc_serials": [
+      "SLUS-01019"
+    ],
+    "sizes": [
+      616096992
+    ],
+    "filenames": [
+      "Urban Chaos (USA).cue",
+      "Urban Chaos (USA).bin"
+    ],
+    "track_counts": [
+      1
+    ],
+    "disc_fps": [
+      "2fcbd8ce91af4cdd86912cd15a7425e19bc92a8f165abd6a6863284fc39b387b"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/urban-chaos-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "urban-chaos-*-windows-x64.zip",
+      "linux-x64": "urban-chaos-*-linux-x64.zip",
+      "macos-arm64": "urban-chaos-*-macos-arm64.zip",
+      "macos-x64": "urban-chaos-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "urban_chaos.exe",
+    "linux": "urban_chaos",
+    "macos": "urban_chaos"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/urban-chaos-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
